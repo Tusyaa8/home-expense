@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model MilkRate {
+  id            Int      @id @default(autoincrement())
+  ratePerLiter  Float
+  effectiveFrom DateTime @default(now())
+  createdAt     DateTime @default(now())
+}
+
+model MilkLog {
+  id             Int      @id @default(autoincrement())
+  date           DateTime @unique
+  quantityLiters Float
+  rateApplied    Float
+  totalAmount    Float
+  notes          String?
+  createdAt      DateTime @default(now())
+}
+
+model Expense {
+  id        Int      @id @default(autoincrement())
+  title     String
+  amount    Float
+  group     String
+  category  String
+  date      DateTime @default(now())
+  notes     String?
+  createdAt DateTime @default(now())
+}
